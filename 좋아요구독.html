@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>구독 & 좋아요 애니메이션</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes pop-in {
+            0% { transform: scale(0.5); opacity: 0; }
+            70% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+        .animate-pop { animation: pop-in 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+        .animate-pulse-custom { animation: pulse-red 2s infinite; }
+        
+        .hidden-el { opacity: 0; }
+    </style>
+</head>
+<body class="bg-black flex items-center justify-center min-h-screen overflow-hidden">
+
+    <div id="video-canvas" class="relative w-[1280px] h-[720px] bg-gradient-to-br from-gray-900 to-black flex flex-col items-center justify-center text-white font-sans">
+        
+        <!-- Background Elements -->
+        <div class="absolute inset-0 overflow-hidden opacity-20">
+            <div class="absolute top-10 left-10 w-32 h-32 bg-red-600 rounded-full blur-3xl animate-pulse"></div>
+            <div class="absolute bottom-10 right-10 w-48 h-48 bg-blue-600 rounded-full blur-3xl animate-pulse" style="animation-delay: 1s;"></div>
+        </div>
+
+        <!-- Main Content Wrapper -->
+        <div class="z-10 text-center space-y-12">
+            
+            <!-- Icon Section -->
+            <div id="icon-box" class="hidden-el flex justify-center space-x-8">
+                <div class="animate-float">
+                    <svg class="w-24 h-24 text-red-500 fill-current" viewBox="0 0 24 24">
+                        <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/>
+                    </svg>
+                </div>
+                <div class="animate-float" style="animation-delay: 0.5s;">
+                    <svg class="w-24 h-24 text-blue-400 fill-current" viewBox="0 0 24 24">
+                        <path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Text Section -->
+            <div class="space-y-4">
+                <h1 id="title-1" class="hidden-el text-7xl font-black tracking-tight">
+                    구독, 좋아요가 힘입니다!
+                </h1>
+            </div>
+
+            <!-- Action Buttons -->
+            <div id="button-group" class="hidden-el flex flex-col items-center space-y-6">
+                <div class="flex space-x-6">
+                    <div class="bg-red-600 px-10 py-4 rounded-full text-3xl font-bold flex items-center space-x-3 animate-pulse-custom shadow-xl">
+                        <span>구독하기</span>
+                        <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </div>
+                    <div class="bg-white text-black px-10 py-4 rounded-full text-3xl font-bold flex items-center space-x-3 shadow-xl">
+                        <span>좋아요</span>
+                        <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg>
+                    </div>
+                </div>
+                <div id="bell" class="hidden-el flex items-center space-x-2 text-yellow-400">
+                    <svg class="w-10 h-10 fill-current animate-bounce" viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+                    <span class="text-2xl font-bold">알림설정까지 부탁드려요!</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer / Progress Bar -->
+        <div class="absolute bottom-0 left-0 h-2 bg-red-600 transition-all duration-[8000ms] ease-linear" id="progress" style="width: 0%;"></div>
+    </div>
+
+    <script>
+        window.onload = () => {
+            const elements = [
+                { id: 'icon-box', delay: 500 },
+                { id: 'title-1', delay: 1000 },
+                { id: 'title-2', delay: 1500 },
+                { id: 'button-group', delay: 2500 },
+                { id: 'bell', delay: 3500 }
+            ];
+
+            elements.forEach(el => {
+                setTimeout(() => {
+                    const target = document.getElementById(el.id);
+                    if (target) {
+                        target.classList.remove('hidden-el');
+                        target.classList.add('animate-pop');
+                    }
+                }, el.delay);
+            });
+
+            // Start progress bar
+            setTimeout(() => {
+                document.getElementById('progress').style.width = '100%';
+            }, 100);
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+h1 {
+    color: red;
+    font-size: 20pt;
+    text-align: center;
+}
+body{
+    background-color: rgb(233, 233, 233);
+    color:rgb(58, 58, 58);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* font-size: 12pt; */
+    /* line-height: 1.6; */
+    /* letter-spacing: 0.5px; */
+    /* word-spacing: 1px; */
+    /* text-align: justify; */
+    /* text-transform: uppercase; */
+    /* text-decoration: underline; */
+    /* text-shadow: 1px 1px 2px rgba(0,0,0,0.1); */
+    /* background-image: url('background.jpg'); */
+    /* background-size: cover; */
+    /* background-position: center; */
+    /* background-repeat: no-repeat; */
+    /* border: 1px solid #ccc; */
+    /* box-shadow: 0 2px 4px rgba(0,0,0,0.1); */
+    /* border-radius: 8px; */
+    /* padding: 20px; */
+    /* margin: 20px; */
+    /* max-width: 1200px; */
+}
