@@ -1,66 +1,65 @@
+/* 카페 테마 설정 */
 body {
-  font-family: 'Segoe UI', sans-serif;
-  background: #f3f3f3;
-  margin: 0;
-  padding: 0;
+    font-family: 'Pretendard', sans-serif;
+    margin: 0;
+    padding: 20;
+    background-color: #fbe6ff;
+    color: #065814;
+    line-height: 1.6;
 }
+
+/* 네비게이션: 커피 바 느낌 */
+nav {
+    background: #8a306f;
+    padding: 20px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+nav a {
+    color: #ffffff;
+    margin: 5px 15px;
+    font-size: 1.2rem;    
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #fdccff;
+  }
+
+/* 컨테이너 */
 .container {
-  max-width: 400px;
-  margin: 40px auto;
-  background: #fff;
-  padding: 24px;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    width: 90%;
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 2rem;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
 }
-h1 {
-  text-align: center;
-  color: #333;
+
+h1,
+h2 {
+    color: #3e2723;
+    text-align: center;
 }
-#memoInput {
-  width: 100%;
-  height: 60px;
-  margin-bottom: 12px;
-  padding: 8px;
-  font-size: 16px;
-  border-radius: 6px;
-  border: 1px solid #ccc;
-  resize: none;
+
+img {
+    width: 100%;
+    border-radius: 15px;
+    margin-bottom: 20px;
 }
-#addBtn {
-  width: 100%;
-  padding: 10px;
-  background: #4f8cff;
-  color: #fff;
-  border: none;
-  border-radius: 6px;
-  font-size: 16px;
-  cursor: pointer;
-  margin-bottom: 16px;
-}
-#addBtn:hover {
-  background: #357ae8;
-}
-#memoList {
-  list-style: none;
-  padding: 0;
-}
-#memoList li {
-  background: #f9f9f9;
-  margin-bottom: 8px;
-  padding: 10px;
-  border-radius: 6px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.deleteBtn {
-  background: #ff6b6b;
-  border: none;
-  color: #fff;
-  border-radius: 4px;
-  padding: 4px 8px;
-  cursor: pointer;
-}
-.deleteBtn:hover {
-  background: #e53e3e;
+
+/* 푸터 */
+footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.8rem;
+    color: #8d6e63;
 }
